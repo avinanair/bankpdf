@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banking Forms Assistant - RTGS/NEFT Application</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>🏦 Banking Forms Assistant</h1>
+        <p>Fill RTGS/NEFT/IMPS forms easily with saved beneficiary data</p>
+      </div>
+    </header>
+
+    <!-- Setup Section -->
+    <div id="setupSection" class="section setup-section" style="display: none;">
+      <h2>⚙️ Initial Setup Required</h2>
+      <div class="setup-form">
+        <div class="form-group">
+          <label for="appsScriptUrl">Google Apps Script Deployment URL:</label>
+          <input 
+            type="url" 
+            id="appsScriptUrl" 
+            placeholder="https://script.google.com/macros/d/YOUR_ID/userweb"
+            class="form-control"
+          >
+          <small>Get this from: Apps Script > Deploy > New Deployment > Copy URL</small>
+        </div>
+        <button id="saveSetup" class="btn btn-primary">Save Configuration</button>
+      </div>
+    </div>
+
+    <!-- Main App Section -->
+    <div id="appSection" class="section app-section">
+      <!-- Step 1: Bank & Form Selection -->
+      <div class="step-card">
+        <h2>Step 1: Select Bank & Form Type</h2>
+        
+        <div class="form-group">
+          <label for="bankSelect">Select Bank:</label>
+          <select id="bankSelect" class="form-control">
+            <option value="">Choose a bank...</option>
+            <option value="SBI">SBI (State Bank of India)</option>
+            <option value="ICICI">ICICI Bank</option>
+            <option value="HDFC">HDFC Bank</option>
+            <option value="CanarBank">Canara Bank</option>
+            <option value="AxisBank">Axis Bank</option>
+            <option value="PunjabNB">Punjab National Bank</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="formTypeSelect">Select Form Type:</label>
+          <select id="formTypeSelect" class="form-control" disabled>
+            <option value="">Select a bank first...</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step 2: Beneficiary Selection -->
+      <div class="step-card">
+        <h2>Step 2: Select or Add Beneficiary</h2>
+        
+        <div class="form-group">
+          <label for="beneficiarySelect">Use Saved Beneficiary:</label>
+          <select id="beneficiarySelect" class="form-control">
+            <option value="">-- Create New Beneficiary --</option>
+          </select>
+        </div>
+
+        <div id="addNewBeneficiary" class="toggle-section">
+          <button id="toggleAddBeneficiary" class="btn btn-secondary">+ Add New Beneficiary</button>
+          
+          <div id="beneficiaryForm" class="beneficiary-form" style="display: none;">
+            <h3>New Beneficiary Details</h3>
+            
+            <div class="form-group">
+              <label for="benName">Beneficiary Name:</label>
+              <input type="text" id="benName" class="form-control" placeholder="Full name">
+            </div>
+
+            <div class="form-group">
+              <label for="benAccount">Account Number:</label>
+              <input type="text" id="benAccount" class="form-control" placeholder="Account number">
+            </div>
+
+            <div class="form-group">
+              <label for="benIFSC">IFSC Code:</label>
+              <input type="text" id="benIFSC" class="form-control" placeholder="e.g., SBIN0001234" maxlength="11">
+            </div>
+
+            <div class="form-group">
+              <label for="benBank">Bank Name:</label>
+              <input type="text" id="benBank" class="form-control" placeholder="Bank name">
+            </div>
+
+            <div class="form-group">
+              <label for="benBranch">Branch:</label>
+              <input type="text" id="benBranch" class="form-control" placeholder="Branch name">
+            </div>
+
+            <div class="form-group">
+              <label for="benAddress">Address:</label>
+              <textarea id="benAddress" class="form-control" placeholder="Full address" rows="3"></textarea>
+            </div>
+
+            <div class="button-group">
+              <button id="saveBeneficiary" class="btn btn-primary">Save Beneficiary</button>
+              <button id="cancelBeneficiary" class="btn btn-secondary">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Form Filling -->
+      <div class="step-card">
+        <h2>Step 3: Fill Form Details</h2>
+        
+        <div id="formFields" class="form-fields-container">
+          <!-- Form fields will be dynamically generated here -->
+        </div>
+
+        <div id="noFormMessage" class="alert alert-info">
+          Select bank and form type to start filling details
+        </div>
+      </div>
+
+      <!-- Step 4: Actions -->
+      <div class="step-card actions-card">
+        <h2>Step 4: Generate & Download</h2>
+        
+        <div class="button-group">
+          <button id="generatePDF" class="btn btn-primary" disabled>
+            📄 Generate PDF
+          </button>
+          <button id="printForm" class="btn btn-secondary" disabled>
+            🖨️ Print
+          </button>
+          <button id="downloadPDF" class="btn btn-success" disabled>
+            ⬇️ Download PDF
+          </button>
+          <button id="resetForm" class="btn btn-warning">
+            🔄 Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+      <div class="spinner"></div>
+      <p>Processing...</p>
+    </div>
+
+    <!-- Alert Messages -->
+    <div id="alertContainer" class="alert-container"></div>
+  </div>
+
+  <!-- Hidden iframe for PDF generation -->
+  <iframe id="pdfFrame" style="display: none;"></iframe>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/appsScriptAPI.js"></script>
+  <script src="js/formGenerator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
